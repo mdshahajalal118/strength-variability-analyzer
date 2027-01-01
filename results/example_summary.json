@@ -1,0 +1,21 @@
+{
+  "fc_mpa": 30.0,
+  "overall": {
+    "n_tests": 30,
+    "mean_mpa": 36.8,
+    "sd_mpa": 3.3932996859429747,
+    "cv_pct": 9.22092305962765
+  },
+  "within_test": {
+    "tests_used": 30,
+    "mean_range_mpa": 0.9066666666666675,
+    "sd_mpa": 0.8037825059101663,
+    "cv_pct": 2.1841915921471915
+  },
+  "fraction_below_fc": 0.0,
+  "rating": {
+    "overall_basis": "standard deviation",
+    "overall": "very good",
+    "within_test": "excellent"
+  }
+}

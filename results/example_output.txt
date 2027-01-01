@@ -1,0 +1,47 @@
+$ python -m strengthvar.cli summary examples/strength_record.csv --out results/example_summary.json
+Specified strength f'c: 30.0 MPa
+Number of tests: 30
+Mean strength: 36.80 MPa
+Sample standard deviation: 3.39 MPa
+Coefficient of variation: 9.2 %
+Within-test (from 30 tests with companion cylinders):
+  average range: 0.91 MPa
+  standard deviation: 0.80 MPa
+  coefficient of variation: 2.2 %
+Tests below f'c: 0 of 30 (0.0%)
+Control rating, overall (standard deviation): very good
+Control rating, within-test (coefficient of variation): excellent
+
+Saved to results/example_summary.json
+
+$ python -m strengthvar.cli required examples/strength_record.csv
+Specified strength f'c: 30.0 MPa
+Tests in record: 30
+Sample standard deviation: 3.39 MPa
+Modification factor: 1.000  ->  s used: 3.39 MPa
+  f'c + 1.34 s = 34.55 MPa
+  f'c + 2.33 s - 3.5 = 34.41 MPa
+Required average strength f'cr: 34.55 MPa
+
+$ python -m strengthvar.cli required --fc 30 --sd 4.0 --n 20
+Specified strength f'c: 30.0 MPa
+Tests in record: 20
+Sample standard deviation: 4.00 MPa
+Modification factor: 1.080  ->  s used: 4.32 MPa
+  f'c + 1.34 s = 35.79 MPa
+  f'c + 2.33 s - 3.5 = 36.57 MPa
+Required average strength f'cr: 36.57 MPa
+
+$ python -m strengthvar.cli required --fc 30 --n 10
+Specified strength f'c: 30.0 MPa
+Tests in record: 10 (fewer than 15, or no standard deviation given)
+Method: fallback based on f'c alone
+Required average strength f'cr: 38.30 MPa
+
+$ python -m strengthvar.cli probability examples/strength_record.csv
+Specified strength f'c: 30.0 MPa
+Record: 30 tests, mean 36.80 MPa, standard deviation 3.39 MPa
+Assuming normally distributed, independent test results:
+  one test below f'c (30.0 MPa): 2.25%
+  one test below the single-test limit (26.5 MPa): 0.120%
+  average of 3 consecutive tests below f'c: 0.026%
